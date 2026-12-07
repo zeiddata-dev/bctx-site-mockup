@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Walkthrough for Chris and platform notes · Be Creative mock-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#2C4FB8}a:hover{color:#111111}
+.code{display:inline-block;font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;background:#FFE9A8;color:#5A3D00;padding:6px 8px;border-radius:4px;letter-spacing:.03em}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:4px 8px;border-radius:4px;letter-spacing:.04em}
+h2{font-family:Poppins,Arial,sans-serif;color:#111111;font-size:32px;margin:14px 0 18px}
+li{margin-bottom:8px}
+</style>
+<style>body{padding-bottom:80px}</style>
+</head>
+<body>
+<div id="root"></div>
+<template id="dc">
+
+<div style="font-family: Inter, Arial, sans-serif; color: #1A1A1A; width: 100%; background: #ffffff">
+<div style="max-width: 1080px; margin: 0 auto; padding: 56px 24px 80px; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px; font-size: 17px; line-height: 1.6">
+
+  <div>
+    <h1 style="font-family: Poppins, Arial, sans-serif; font-weight: 800; font-size: 44px; line-height: 1.1; margin: 0 0 10px; color: #111111">Walking Chris through the new site</h1>
+    <p style="margin: 0; color: #4A4A4A">Everything here is a mock-up. Nothing is live, nothing touched becreativetx.com.</p>
+  </div>
+
+  <section>
+    <span class="code">E1 · What is broken today</span>
+    <h2>Why change it</h2>
+    <ul style="margin: 0; padding-left: 22px">
+      <li><b>One form for everything.</b> Every page ends at the same quote form, built for print jobs: due date, job description, flat, folded and finished size, cover, text, binding. A shirt or pen buyer has nothing to fill in.</li>
+      <li><b>Artwork lives on a separate page.</b> Upload Art is its own form, so the order and the file arrive apart.</li>
+      <li><b>Promo and apparel leave the site.</b> Shop Promo opens the ESP store, Shop Apparel opens CompanyCasuals. The buyer leaves and we lose them.</li>
+      <li><b>No prices, no payment, no proof approval, no tracking.</b> Every sale needs an email back and forth.</li>
+    </ul>
+    <p style="margin: 12px 0 0; font-size: 14px; color: #5E5E5E">Verified in the site code (repo becreative-staging, main as of Dec 4, 2026). The live site itself could not be opened from here today.</p>
+  </section>
+
+  <section>
+    <span class="code">E2 · Presenting it, step by step</span>
+    <h2>The 5 minute walkthrough</h2>
+    <ol style="margin: 0; padding-left: 24px">
+      <li><b>Flow map (D).</b> "Two doors: buy something, or build a brand. Today both doors end at the same print form."</li>
+      <li><b>Home (A2 to A4).</b> Two big doors up top. The brochure stays as is (A3). Then the four step journey.</li>
+      <li><b>Pick and price (B1, B2).</b> Click business cards, change quantity and stock. The price updates live.</li>
+      <li><b>Artwork (B3).</b> Upload the file right in the order, or pick "design it for me" or "send later".</li>
+      <li><b>Checkout (B4).</b> Card, purchase order, or a formal quote. Agencies keep paying by PO on the TXShare contract. Everyone else pays by card.</li>
+      <li><b>Proof (B5).</b> Nothing prints until they tick the box and approve. "Request changes" sends it back for proof v2.</li>
+      <li><b>Tracking (B6).</b> They see where it is and can reorder in one click.</li>
+      <li><b>Door 2 (C3 to C6).</b> Packages with starting prices, three quick questions, book a call, then a fixed-price proposal.</li>
+      <li><b>Close (E3, E4).</b> Which platform runs the shop, and the decisions we need from him.</li>
+    </ol>
+  </section>
+
+  <section>
+    <span class="code">E3 · What could run the ordering side</span>
+    <h2>Platform options</h2>
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <div style="border: 1px solid #E4E2DD; border-radius: 12px; padding: 20px 22px">
+        <b style="font-size: 20px">DecoNetwork</b> <span style="color: #5E5E5E">· all-in-one for decorators and print shops</span>
+        <p style="margin: 8px 0 0"><span class="tag" style="background: #DDF2E3; color: #14532D">VERIFIED</span> Pricing page read Dec 6, 2026: Standard $239/mo, Premium $339/mo, Enterprise $439/mo ($1 first month offer through Dec 31, 2026). Online designer and unlimited quotes and orders listed. SanMar listed as a catalog integration.</p>
+        <p style="margin: 6px 0 0"><span class="tag" style="background: #E4E2DD; color: #333333">NOT READ</span> Its Quotes and Artwork Approvals feature pages showed up in search but were not opened.</p>
+        <p style="margin: 6px 0 0"><span class="tag" style="background: #E3E9FB; color: #1E3A8A">INFERENCE</span> Strong fit for apparel and promo with proofs. How well it handles flat print products is unconfirmed.</p>
+      </div>
+      <div style="border: 1px solid #E4E2DD; border-radius: 12px; padding: 20px 22px">
+        <b style="font-size: 20px">InkSoft and OrderMyGear</b> <span style="color: #5E5E5E">· now one company</span>
+        <p style="margin: 8px 0 0"><span class="tag" style="background: #DDF2E3; color: #14532D">VERIFIED</span> Press release dated Oct 21, 2025: Inktavo (InkSoft, Printavo, GraphicsFlow, SignTracker, Clarity) merged with OrderMyGear. OrderMyGear's page (read Dec 6): customers approve proofs and quotes and pay in an Order Hub, plus pop-up and company stores, 14 day free trial. No prices on that page.</p>
+        <p style="margin: 6px 0 0"><span class="tag" style="background: #E4E2DD; color: #333333">NOT READ</span> InkSoft's own pricing and feature pages.</p>
+        <p style="margin: 6px 0 0"><span class="tag" style="background: #E3E9FB; color: #1E3A8A">INFERENCE</span> Best if a lot of sales are team, school or company stores and proposals.</p>
+      </div>
+      <div style="border: 1px solid #E4E2DD; border-radius: 12px; padding: 20px 22px">
+        <b style="font-size: 20px">Shopify plus print apps</b> <span style="color: #5E5E5E">· general store, add the print pieces</span>
+        <p style="margin: 8px 0 0"><span class="tag" style="background: #DDF2E3; color: #14532D">VERIFIED</span> App Store listing "Print Options &amp; Live Pricing" (copy dated Oct 30, 2026): quantity breaks, live price preview, artwork upload before cart, price rechecked on the server. Listed free, 1 review.</p>
+        <p style="margin: 6px 0 0"><span class="tag" style="background: #E4E2DD; color: #333333">NOT READ</span> Proof approval apps exist (MakeApproved, Upproof, ProofStage, ProofLock) but were not compared. Shopify plan prices not checked.</p>
+        <p style="margin: 6px 0 0"><span class="tag" style="background: #E3E9FB; color: #1E3A8A">INFERENCE</span> Cheapest way to sell a short list of print products. Promo items would still link to the catalog.</p>
+      </div>
+      <div style="border: 1px solid #E4E2DD; border-radius: 12px; padding: 20px 22px">
+        <b style="font-size: 20px">ESP+ Websites</b> <span style="color: #5E5E5E">· what the promo store runs on now</span>
+        <p style="margin: 8px 0 0"><span class="tag" style="background: #DDF2E3; color: #14532D">VERIFIED</span> ASI's one-sheet: quote requests on the site send alerts into ESP+. It does not mention a cart, checkout or payments.</p>
+        <p style="margin: 6px 0 0"><span class="tag" style="background: #E3E9FB; color: #1E3A8A">INFERENCE</span> Keep it as the "browse the full promo catalog" link, not as the shop.</p>
+      </div>
+      <p style="margin: 0"><span class="tag" style="background: #E3E9FB; color: #1E3A8A">INFERENCE</span> The web and brand path does not need any of these. A form plus a booking calendar on the site covers it. No booking tool picked or checked yet.</p>
+    </div>
+  </section>
+
+  <section>
+    <span class="code">E4 · Decisions we need from Chris</span>
+    <h2>What we need to settle</h2>
+    <ol style="margin: 0; padding-left: 24px">
+      <li>The first 8 to 12 products to sell online.</li>
+      <li>Real prices for each quantity tier, and the rush fee.</li>
+      <li>Who checks files and sends proofs, and how fast.</li>
+      <li>Pickup only, or shipping and local delivery too.</li>
+      <li>Card payments, PO terms, and the deposit for web and brand work.</li>
+      <li>Starting prices for the three web and brand packages, and the budget ranges on the intake.</li>
+      <li>Which platform runs the shop.</li>
+    </ol>
+  </section>
+
+  <section>
+    <span class="code">E5 · Real vs sample in this mock-up</span>
+    <h2>What is real and what is a placeholder</h2>
+    <p style="margin: 0 0 8px"><b>Real:</b> product and portfolio photos from becreativetx.com, the logo, Garland address and phone, the TXShare PO path.</p>
+    <p style="margin: 0"><b>Sample:</b> every price, the order number, the file checks, proof timing, call times, package prices and budget ranges.</p>
+  </section>
+
+</div>
+</div>
+</template>
+<script type="text/x-dc">
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+<nav aria-label="Mock-up pages" style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;background:rgba(17,17,17,.92);padding:6px;border-radius:999px;font:600 14px/1 Inter,Arial,sans-serif;max-width:calc(100vw - 24px);box-sizing:border-box"><a href="flow.html" style="color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;">Flow map</a><a href="index.html" style="color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;">Home</a><a href="shop.html" style="color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;">Shop</a><a href="studio.html" style="color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;">Web and brand</a><a href="walkthrough.html" style="color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;background:#4169E1;">Walkthrough</a></nav>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Be Creative shop flow · Be Creative mock-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#111111}a:hover{color:#4169E1}
+.code{display:inline-block;font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;background:#FFE9A8;color:#5A3D00;padding:6px 8px;border-radius:4px;letter-spacing:.03em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;font:600 16px/1 Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.chip{min-height:44px;padding:8px 14px;border-radius:8px;font:500 15px/1.2 Inter,sans-serif;cursor:pointer;text-align:left}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+label{font-weight:600;font-size:14px}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;box-sizing:border-box;min-height:44px;border:1px solid #CFCBC2;border-radius:8px;padding:10px 12px;font:16px Inter,sans-serif;margin-top:6px}
+h2{font-family:Poppins,Arial,sans-serif;color:#111111}
+</style>
+<style>body{padding-bottom:80px}</style>
+</head>
+<body>
+<div id="root"></div>
+<template id="dc">
+
+<div style="font-family: Inter, Arial, sans-serif; color: #1A1A1A; width: 100%; min-height: 1400px; background: #ffffff">
+
+<header style="border-bottom: 1px solid #E4E2DD">
+  <div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-top: 14px; padding-bottom: 14px">
+    <a href="index.html" style="display: flex"><img src="assets/logo-dark.png" alt="Be Creative home" style="height: 28px; width: auto"></a>
+    <span style="font-weight: 600; font-size: 15px; color: #5E5E5E; flex: 1 1 200px">Shop print, promo and apparel</span>
+    <span style="background: #FFF4D6; color: #5A3D00; font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 999px">Sample prices for the mock-up</span>
+    <a href="tel:9728165452" style="font-weight: 600; text-decoration: none">972-816-5452</a>
+  </div>
+</header>
+
+<!-- B0 Stepper -->
+<div style="background: #F6F5F2; border-bottom: 1px solid #E4E2DD">
+  <div class="wrap" style="padding-top: 14px; padding-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+    <span class="code">B0 · Progress bar</span>
+    <sc-for list="{{steps}}" as="s" hint-placeholder-count="6">
+      <button type="button" class="chip" onClick="{{s.go}}" style="{{s.style}}">{{s.label}}</button>
+    </sc-for>
+  </div>
+</div>
+
+<main class="wrap" style="padding-top: 36px; padding-bottom: 72px">
+
+<!-- B1 Pick a product -->
+<sc-if value="{{is1}}" hint-placeholder-val="{{ true }}">
+  <span class="code">B1 · Pick a product</span>
+  <h2 style="font-size: 38px; margin: 16px 0 6px">What are we making?</h2>
+  <p style="margin: 0 0 26px; color: #4A4A4A; font-size: 18px">Tap a product to see live pricing. Need something not listed? <a href="#quote">Ask for a custom quote</a>.</p>
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px">
+    <sc-for list="{{products}}" as="p" hint-placeholder-count="8">
+      <button type="button" onClick="{{p.pick}}" style="text-align: left; padding: 0; border: 1px solid #E4E2DD; border-radius: 12px; overflow: hidden; background: #ffffff; cursor: pointer; font: inherit; color: #111111">
+        <img src="{{p.img}}" alt="{{p.name}}" style="width: 100%; height: 190px; object-fit: cover; display: block">
+        <span style="display: flex; justify-content: space-between; gap: 8px; padding: 14px 16px 16px"><b style="font-size: 17px">{{p.name}}</b><span style="color: #4169E1; font-weight: 600; white-space: nowrap">{{p.from}}</span></span>
+      </button>
+    </sc-for>
+  </div>
+  <div id="quote" style="margin-top: 28px; padding: 20px 22px; background: #F6F5F2; border-radius: 12px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+    <span style="font-size: 17px"><b>Booklets, die cuts, a big run, something unusual?</b> Send the details and we quote it, usually with a call.</span>
+    <button type="button" class="btn" style="background: #111111; color: #ffffff">Request a custom quote</button>
+  </div>
+</sc-if>
+
+<!-- B2 Options and live price -->
+<sc-if value="{{is2}}" hint-placeholder-val="{{ false }}">
+  <span class="code">B2 · Options and live price</span>
+  <div style="display: flex; flex-wrap: wrap; gap: 36px; margin-top: 18px">
+    <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 12px">
+      <img src="{{cur.img}}" alt="{{cur.name}}" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; background: #F6F5F2">
+      <p style="margin: 0; color: #4A4A4A; font-size: 16px; line-height: 1.5">{{cur.blurb}}</p>
+    </div>
+    <div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 22px">
+      <h2 style="font-size: 36px; margin: 0">{{cur.name}}</h2>
+      <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-weight: 700; font-size: 15px">{{g.label}}</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{g.choices}}" as="c" hint-placeholder-count="3">
+              <button type="button" class="chip" onClick="{{c.pick}}" style="{{c.style}}">{{c.name}}</button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-weight: 700; font-size: 15px">Quantity</span>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px">
+          <sc-for list="{{qtys}}" as="q" hint-placeholder-count="4">
+            <button type="button" class="chip" onClick="{{q.pick}}" style="{{q.style}}"><b style="display: block; font-size: 17px">{{q.label}}</b><span style="font-size: 13px">{{q.each}}</span></button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-weight: 700; font-size: 15px">Turnaround</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <button type="button" class="chip" onClick="{{setStd}}" style="{{stdStyle}}">Standard</button>
+          <button type="button" class="chip" onClick="{{setRush}}" style="{{rushStyle}}">Rush (+25%)</button>
+        </div>
+      </div>
+      <div style="background: #111111; color: #ffffff; border-radius: 12px; padding: 20px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #CFCFCF">Your price, updates live</span>
+          <span style="font-family: Poppins, Arial, sans-serif; font-size: 40px; font-weight: 800; line-height: 1">{{total}}</span>
+          <span style="font-size: 14px; color: #CFCFCF">{{each}} · free digital proof included</span>
+        </div>
+        <button type="button" class="btn" onClick="{{go3}}" style="background: #4169E1; color: #ffffff">Add artwork</button>
+      </div>
+      <span style="font-size: 14px; color: #5E5E5E">TXShare member agencies see contract pricing at checkout.</span>
+    </div>
+  </div>
+</sc-if>
+
+<!-- B3 Artwork -->
+<sc-if value="{{is3}}" hint-placeholder-val="{{ false }}">
+  <span class="code">B3 · Artwork</span>
+  <h2 style="font-size: 38px; margin: 16px 0 6px">How do you want to send your design?</h2>
+  <p style="margin: 0 0 24px; color: #4A4A4A; font-size: 18px">{{cur.name}} · {{qtyLabel}} · {{total}}</p>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+    <sc-for list="{{artChoices}}" as="a" hint-placeholder-count="3">
+      <button type="button" onClick="{{a.pick}}" style="{{a.style}}"><b style="display: block; font-size: 19px; margin-bottom: 6px">{{a.title}}</b><span style="font-size: 15px; line-height: 1.45">{{a.text}}</span></button>
+    </sc-for>
+  </div>
+  <sc-if value="{{showUpload}}" hint-placeholder-val="{{ true }}">
+    <div style="margin-top: 22px; border: 2px dashed #9FB3EE; border-radius: 12px; padding: 26px; background: #F5F8FF; display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+      <sc-if value="{{noFile}}" hint-placeholder-val="{{ true }}">
+        <span style="font-size: 17px">Drop a PDF, AI, EPS, PNG or JPG here (up to 8 MB), or</span>
+        <button type="button" class="btn" onClick="{{addFile}}" style="background: #111111; color: #ffffff">Choose a file</button>
+      </sc-if>
+      <sc-if value="{{hasFile}}" hint-placeholder-val="{{ false }}">
+        <span style="font-weight: 700; font-size: 17px">logo-final.pdf · 2.4 MB</span>
+        <ul style="margin: 0; padding-left: 20px; line-height: 1.7; font-size: 15px; color: #1F4D2B">
+          <li>Resolution looks good for print</li>
+          <li>Colors converted for press</li>
+          <li>Bleed found on all edges</li>
+        </ul>
+        <span style="font-size: 14px; color: #5E5E5E">Automatic checks are a sample. A person still looks at every file before the proof.</span>
+      </sc-if>
+    </div>
+  </sc-if>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px">
+    <button type="button" class="btn" onClick="{{go2}}" style="background: #ffffff; color: #111111; border: 1px solid #111111">Back to options</button>
+    <button type="button" class="btn" onClick="{{go4}}" style="background: #4169E1; color: #ffffff">Continue to checkout</button>
+  </div>
+</sc-if>
+
+<!-- B4 Checkout -->
+<sc-if value="{{is4}}" hint-placeholder-val="{{ false }}">
+  <span class="code">B4 · Checkout: card, PO or formal quote</span>
+  <div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 18px">
+    <div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 18px">
+      <h2 style="font-size: 36px; margin: 0">Checkout</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+        <div><label for="n1">Name</label><input id="n1" type="text" placeholder="Jordan Lee"></div>
+        <div><label for="n2">Company or agency</label><input id="n2" type="text" placeholder="City of Example"></div>
+        <div><label for="n3">Email</label><input id="n3" type="email" placeholder="jordan@example.org"></div>
+        <div><label for="n4">Phone</label><input id="n4" type="tel" placeholder="(214) 555-0100"></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-weight: 700; font-size: 15px">Get it</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <button type="button" class="chip" onClick="{{setPickup}}" style="{{pickupStyle}}">Pick up in Garland (free)</button>
+          <button type="button" class="chip" onClick="{{setShip}}" style="{{shipStyle}}">Ship or deliver</button>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-weight: 700; font-size: 15px">Pay</span>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px">
+          <sc-for list="{{pays}}" as="y" hint-placeholder-count="3">
+            <button type="button" onClick="{{y.pick}}" style="{{y.style}}"><b style="display: block; font-size: 16px; margin-bottom: 4px">{{y.title}}</b><span style="font-size: 14px; line-height: 1.4">{{y.text}}</span></button>
+          </sc-for>
+        </div>
+      </div>
+      <sc-if value="{{payPo}}" hint-placeholder-val="{{ false }}">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+          <div><label for="po1">PO number</label><input id="po1" type="text" placeholder="PO-000000"></div>
+          <div><label for="po2">Attach the PO (optional)</label><input id="po2" type="text" placeholder="purchase-order.pdf"></div>
+        </div>
+      </sc-if>
+    </div>
+    <aside style="flex: 1 1 320px; align-self: flex-start; background: #F6F5F2; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+      <span style="font-weight: 700; font-size: 18px">Order summary</span>
+      <div style="display: flex; gap: 12px; align-items: center">
+        <img src="{{cur.img}}" alt="" style="width: 72px; height: 54px; object-fit: cover; border-radius: 6px">
+        <span style="font-size: 15px; line-height: 1.4"><b>{{cur.name}}</b><br>{{qtyLabel}} · {{optSummary}}</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 15px"><span>Artwork</span><span>{{artLabel}}</span></div>
+      <div style="display: flex; justify-content: space-between; font-size: 15px"><span>Delivery</span><span>{{deliveryLabel}}</span></div>
+      <div style="display: flex; justify-content: space-between; font-size: 20px; font-weight: 800; border-top: 1px solid #CFCBC2; padding-top: 12px"><span>Total</span><span>{{total}}</span></div>
+      <button type="button" class="btn" onClick="{{go5}}" style="background: #4169E1; color: #ffffff">{{placeLabel}}</button>
+      <span style="font-size: 13px; color: #5E5E5E; line-height: 1.4">Nothing prints until you approve your proof.</span>
+    </aside>
+  </div>
+</sc-if>
+
+<!-- B5 Approve proof -->
+<sc-if value="{{is5}}" hint-placeholder-val="{{ false }}">
+  <span class="code">B5 · Approve your proof</span>
+  <div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 18px">
+    <div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 10px">
+      <div style="position: relative">
+        <img src="{{cur.img}}" alt="Proof preview" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 1px solid #E4E2DD">
+        <span style="position: absolute; top: 14px; left: 14px; background: #ffffff; padding: 6px 10px; border-radius: 6px; font-size: 13px; font-weight: 700">PROOF v1 · not for print</span>
+      </div>
+      <span style="font-size: 14px; color: #5E5E5E">Customers land here from a "Your proof is ready" email or text.</span>
+    </div>
+    <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 16px">
+      <h2 style="font-size: 34px; margin: 0">Your proof is ready</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.5; color: #4A4A4A">Check spelling, phone numbers, colors and where things sit. Once you approve, it goes to press.</p>
+      <label style="display: flex; gap: 10px; align-items: flex-start; font-weight: 500; font-size: 16px; cursor: pointer"><input type="checkbox" checked="{{proofOk}}" onChange="{{toggleOk}}" style="width: 22px; height: 22px; margin: 0"> I checked the text, colors and layout.</label>
+      <sc-if value="{{warn}}" hint-placeholder-val="{{ false }}"><span style="color: #9B1C1C; font-weight: 600">Tick the box first so we know you checked it.</span></sc-if>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <button type="button" class="btn" onClick="{{approve}}" style="background: #1F7A3A; color: #ffffff">Approve and print</button>
+        <button type="button" class="btn" onClick="{{toggleChanges}}" style="background: #ffffff; color: #111111; border: 1px solid #111111">Request changes</button>
+      </div>
+      <sc-if value="{{changes}}" hint-placeholder-val="{{ false }}">
+        <div><label for="ch">What should we change?</label><textarea id="ch" rows="4" placeholder="Make the logo bigger, phone should be 972..."></textarea></div>
+        <button type="button" class="btn" style="background: #111111; color: #ffffff; align-self: flex-start">Send changes, get proof v2</button>
+      </sc-if>
+    </div>
+  </div>
+</sc-if>
+
+<!-- B6 Tracking -->
+<sc-if value="{{is6}}" hint-placeholder-val="{{ false }}">
+  <span class="code">B6 · Order tracking</span>
+  <h2 style="font-size: 38px; margin: 16px 0 6px">Order BC-10482 is printing</h2>
+  <p style="margin: 0 0 26px; color: #4A4A4A; font-size: 18px">{{cur.name}} · {{qtyLabel}} · {{total}} · {{deliveryLabel}}</p>
+  <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; max-width: 640px">
+    <sc-for list="{{track}}" as="t" hint-placeholder-count="5">
+      <li style="display: flex; gap: 16px; align-items: flex-start; padding-bottom: 22px">
+        <span style="{{t.dot}}">{{t.mark}}</span>
+        <span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 17px">{{t.title}}</b><span style="font-size: 15px; color: #5E5E5E">{{t.text}}</span></span>
+      </li>
+    </sc-for>
+  </ol>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
+    <button type="button" class="btn" onClick="{{restart}}" style="background: #4169E1; color: #ffffff">Reorder this in one click</button>
+    <a href="index.html" class="btn" style="background: #ffffff; color: #111111; border: 1px solid #111111">Back to home</a>
+  </div>
+</sc-if>
+
+</main>
+</div>
+</template>
+<script type="text/x-dc">
+class Component extends DCLogic {
+  data() {
+    const D = (n, m) => ({ name: n, m: m });
+    return [
+      { name: 'Business cards', img: 'assets/cards.webp', blurb: 'Full color on heavy stock. Free digital proof before anything prints.', groups: [['Size', [D('Standard 3.5 x 2 in', 1), D('Square 2.5 in', 1.1)]], ['Stock', [D('16 pt matte', 1), D('16 pt gloss', 1), D('32 pt premium', 1.6)]], ['Sides', [D('Front only', 1), D('Front and back', 1.25)]]], qty: [250, 500, 1000, 2500], tot: [39, 52, 79, 149], unit: '' },
+      { name: 'Brochures and flyers', img: 'assets/brochures.webp', blurb: 'Tri-folds, bi-folds and flat flyers, folded and boxed.', groups: [['Size', [D('8.5 x 11 tri-fold', 1), D('11 x 17 bi-fold', 1.35), D('8.5 x 11 flat flyer', 0.7)]], ['Paper', [D('100 lb gloss text', 1), D('80 lb matte text', 0.95)]], ['Color', [D('Full color both sides', 1), D('Full color one side', 0.85)]]], qty: [100, 250, 500, 1000], tot: [119, 169, 229, 349], unit: '' },
+      { name: 'Banners and signs', img: 'assets/signs.webp', blurb: 'Event banners, yard signs and displays, finished and ready to hang.', groups: [['Size', [D('2 x 4 ft banner', 1), D('3 x 6 ft banner', 2.1), D('18 x 24 in yard sign', 0.5)]], ['Material', [D('13 oz vinyl', 1), D('Coroplast', 1)]], ['Finish', [D('Grommets', 1), D('Pole pockets', 1.1)]]], qty: [1, 5, 10, 25], tot: [49, 215, 399, 899], unit: '' },
+      { name: 'Custom tees', img: 'assets/tee.webp', blurb: 'Screen printed or embroidered, mixed sizes in one order.', groups: [['Decoration', [D('1 color print', 1), D('2 color print', 1.2), D('Embroidered chest', 1.35)]], ['Shirt color', [D('White', 1), D('Black', 1.08), D('Navy', 1.08), D('Sport gray', 1.05)]], ['Sizes', [D('Adult S to XL', 1), D('Includes 2XL and up', 1.1)]]], qty: [24, 48, 96, 144], tot: [312, 528, 960, 1296], unit: '' },
+      { name: 'Hoodies', img: 'assets/hoodie.webp', blurb: 'Heavyweight hoodies, printed or embroidered.', groups: [['Decoration', [D('1 color print', 1), D('2 color print', 1.2), D('Embroidered chest', 1.3)]], ['Color', [D('Black', 1), D('Navy', 1), D('Heather gray', 1)]], ['Sizes', [D('Adult S to XL', 1), D('Includes 2XL and up', 1.1)]]], qty: [12, 24, 48, 96], tot: [420, 744, 1392, 2592], unit: '' },
+      { name: 'Embroidered hats', img: 'assets/hat.webp', blurb: 'Your logo stitched on the front, side or back.', groups: [['Embroidery', [D('Front', 1), D('Front and side', 1.2)]], ['Color', [D('Gray', 1), D('Black', 1), D('Navy', 1)]], ['Fit', [D('Adjustable', 1), D('Fitted', 1.15)]]], qty: [24, 48, 96, 144], tot: [408, 720, 1344, 1872], unit: '' },
+      { name: 'Branded pens', img: 'assets/pens.webp', blurb: 'Click pens and gift sets with your logo.', groups: [['Imprint', [D('1 color', 1), D('Full color', 1.3)]], ['Ink', [D('Blue', 1), D('Black', 1)]], ['Packing', [D('Bulk', 1), D('Individually bagged', 1.08)]]], qty: [250, 500, 1000, 2500], tot: [298, 525, 990, 2225], unit: '' },
+      { name: 'Drinkware', img: 'assets/bottles.webp', blurb: 'Bottles and tumblers, printed or laser engraved.', groups: [['Imprint', [D('1 color', 1), D('Full color wrap', 1.4)]], ['Size', [D('17 oz', 1), D('24 oz', 1.2)]], ['Box', [D('No box', 1), D('Gift box', 1.15)]]], qty: [24, 48, 96, 144], tot: [240, 432, 768, 864], unit: '' }
+    ];
+  }
+  renderVals() {
+    const st = Object.assign({ screen: 1, p: 0, sel: [0, 0, 0], q: 1, rush: false, art: 'upload', file: false, ship: false, pay: 'card', ok: false, warn: false, changes: false }, this.state || {}), P = this.data(), cur = P[st.p];
+    const set = (o) => this.setState(o);
+    const money = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const on = 'background: #111111; color: #ffffff; border: 1px solid #111111;';
+    const off = 'background: #ffffff; color: #111111; border: 1px solid #CFCBC2;';
+    const card = (sel) => 'text-align: left; cursor: pointer; font: inherit; padding: 18px; border-radius: 12px; ' + (sel ? 'background: #EEF2FD; color: #111111; border: 2px solid #4169E1;' : 'background: #ffffff; color: #111111; border: 2px solid #E4E2DD;');
+    const mult = cur.groups.reduce((a, g, i) => a * g[1][st.sel[i] || 0].m, 1) * (st.rush ? 1.25 : 1);
+    const totalN = cur.tot[st.q] * mult;
+    const stepNames = ['1 Pick', '2 Options and price', '3 Artwork', '4 Checkout', '5 Approve proof', '6 Track'];
+    const steps = stepNames.map((n, i) => ({ label: n, go: () => set({ screen: i + 1 }), style: (st.screen === i + 1 ? on : off) }));
+    const products = P.map((p, i) => ({ name: p.name, img: p.img, from: 'from ' + money(p.tot[0]).replace('.00', ''), pick: () => set({ p: i, sel: [0, 0, 0], q: 1, rush: false, screen: 2 }) }));
+    const groups = cur.groups.map((g, gi) => ({ label: g[0], choices: g[1].map((c, ci) => ({ name: c.name, style: ((st.sel[gi] || 0) === ci ? on : off), pick: () => { const s = st.sel.slice(); s[gi] = ci; set({ sel: s }); } })) }));
+    const qtys = cur.qty.map((n, i) => ({ label: n.toLocaleString('en-US'), each: money(cur.tot[i] * mult / n) + ' each', style: (st.q === i ? on : off), pick: () => set({ q: i }) }));
+    const artChoices = [
+      { k: 'upload', title: 'Upload my file', text: 'Print-ready art or a logo. We check it before your proof.' },
+      { k: 'design', title: 'Design it for me', text: 'A designer builds it from your notes and logo. Design fee added after a quick call.' },
+      { k: 'later', title: 'Send it later', text: 'Place the order now, email or upload art within the week.' }
+    ].map((a) => ({ title: a.title, text: a.text, style: card(st.art === a.k), pick: () => set({ art: a.k }) }));
+    const payMap = { card: 'Place order and pay', po: 'Place order with PO', quote: 'Email me a formal quote' };
+    const pays = [
+      { k: 'card', title: 'Card', text: 'Pay now. Charged once, nothing prints until you approve the proof.' },
+      { k: 'po', title: 'Purchase order', text: 'For TXShare member agencies and approved accounts. Contract pricing applied.' },
+      { k: 'quote', title: 'Formal quote', text: 'Need a signed quote for approval first? We send it as a PDF.' }
+    ].map((y) => ({ title: y.title, text: y.text, style: card(st.pay === y.k), pick: () => set({ pay: y.k }) }));
+    const stages = [['Order received', 'Today, 9:12 AM'], ['File checked', 'Today, 10:40 AM'], ['Proof approved', 'Today, 2:05 PM'], ['Printing', 'In progress'], [st.ship ? 'Shipped' : 'Ready for pickup', st.ship ? 'Tracking number by text and email' : 'We text you when it is ready in Garland']];
+    const track = stages.map((t, i) => ({ title: t[0], text: t[1], mark: i < 3 ? '✓' : (i === 3 ? '•' : ''), dot: 'flex: 0 0 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; ' + (i < 3 ? 'background: #1F7A3A; color: #ffffff;' : (i === 3 ? 'background: #4169E1; color: #ffffff;' : 'background: #E4E2DD; color: #5E5E5E;')) }));
+    return {
+      steps, products, groups, qtys, artChoices, pays, track,
+      cur: { name: cur.name, img: cur.img, blurb: cur.blurb },
+      is1: st.screen === 1, is2: st.screen === 2, is3: st.screen === 3, is4: st.screen === 4, is5: st.screen === 5, is6: st.screen === 6,
+      total: money(totalN), each: money(totalN / cur.qty[st.q]) + ' each',
+      qtyLabel: cur.qty[st.q].toLocaleString('en-US') + ' pcs',
+      optSummary: cur.groups.map((g, i) => g[1][st.sel[i] || 0].name).join(', '),
+      stdStyle: st.rush ? off : on, rushStyle: st.rush ? on : off,
+      setStd: () => set({ rush: false }), setRush: () => set({ rush: true }),
+      showUpload: st.art === 'upload', noFile: !st.file, hasFile: st.file, addFile: () => set({ file: true }),
+      artLabel: st.art === 'upload' ? (st.file ? 'Uploaded' : 'Upload pending') : (st.art === 'design' ? 'Design for me' : 'Send later'),
+      pickupStyle: st.ship ? off : on, shipStyle: st.ship ? on : off,
+      setPickup: () => set({ ship: false }), setShip: () => set({ ship: true }),
+      deliveryLabel: st.ship ? 'Ship or deliver' : 'Pickup in Garland',
+      payPo: st.pay === 'po', placeLabel: payMap[st.pay],
+      proofOk: st.ok, warn: st.warn, changes: st.changes,
+      toggleOk: () => set({ ok: !st.ok, warn: false }),
+      approve: () => (st.ok ? set({ screen: 6, warn: false }) : set({ warn: true })),
+      toggleChanges: () => set({ changes: !st.changes }),
+      go2: () => set({ screen: 2 }), go3: () => set({ screen: 3 }), go4: () => set({ screen: 4 }), go5: () => set({ screen: 5, ok: false, warn: false, changes: false }),
+      restart: () => set({ screen: 2 })
+    };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+<nav aria-label="Mock-up pages" style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;background:rgba(17,17,17,.92);padding:6px;border-radius:999px;font:600 14px/1 Inter,Arial,sans-serif;max-width:calc(100vw - 24px);box-sizing:border-box"><a href="flow.html" style="color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;">Flow map</a><a href="index.html" style="color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;">Home</a><a href="shop.html" style="color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;background:#4169E1;">Shop</a><a href="studio.html" style="color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;">Web and brand</a><a href="walkthrough.html" style="color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;">Walkthrough</a></nav>
+</body>
+</html>
